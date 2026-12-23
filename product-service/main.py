@@ -6,12 +6,20 @@ products = products = [
     {
         "id": 1,
         "name": "Laptop",
+        "category": "Electronics",
         "price": 50000
     },
     {
         "id": 2,
         "name": "Keyboard",
+        "category": "Electronics",
         "price": 1500
+    },
+    {
+        "id": 3,
+        "name": "Shoes",
+        "category": "Clothing",
+        "price": 20000
     }
 ]
 
@@ -30,3 +38,12 @@ def get_product(product_id:int):
             return product
 
     return {"message": "Product not found"}
+
+@app.get('/products/category/{category}')
+def get_products_by_category(category:str):
+    result = []
+    for product in products:
+        if product['category'] == category:
+            result.append(product)
+
+    return result
