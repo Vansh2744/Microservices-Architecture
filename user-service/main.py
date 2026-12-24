@@ -3,7 +3,26 @@ from pydantic import BaseModel, EmailStr
 
 app = FastAPI(title="User Service")
 
-users = []
+users = [
+    {
+        'id':1,
+        'name':'Vansh',
+        'email':'vansh@gmail.com',
+        'age':23
+    },
+    {
+        'id':2,
+        'name':'Aman',
+        'email':'aman@gmail.com',
+        'age':23
+    },
+    {
+        'id':3,
+        'name':'Rahul',
+        'email':'rahul@gmail.com',
+        'age':20
+    }
+]
 
 class User(BaseModel):
     name: str

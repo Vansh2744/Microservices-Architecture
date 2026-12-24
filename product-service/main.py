@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 app = FastAPI(title="Product Service")
 
-products = products = [
+products = [
     {
         "id": 1,
         "name": "Laptop",
